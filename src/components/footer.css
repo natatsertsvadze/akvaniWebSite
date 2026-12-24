@@ -1,0 +1,129 @@
+.site-footer {
+  width: 100%;
+  padding: 3% 24px;
+  display: flex;
+  gap: 40px;
+  border-top: 1px solid var(--border);
+  box-shadow: 0 2px 18px rgb(129, 129, 129);
+  letter-spacing: 1px;
+}
+
+.sib-form-block,
+.sib-input .sib-form-block,
+.sib-form-block .footer-subscribe {
+  padding: 0;
+}
+
+.sib-form {
+  padding: 0;
+}
+
+#sib-form {
+  gap: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.footer-info p {
+  margin: 0;
+}
+
+.subscribe-status {
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+#sib-container {
+  background-color: #f1f0eb;
+}
+
+#sib-form .footer-subscribe button {
+  background-color: transparent;
+  border: 1px solid gray;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.ul-contact-us {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #sib-container {
+    padding: 0;
+  }
+
+/* Mobile */
+
+@media (max-width: 800px) {
+
+  .site-footer {
+    padding: 10px 20px;
+    gap: 15px;
+        flex-direction: column;
+    align-items: flex-start;
+  }
+  #sib-form {
+    font-size: 14px;
+  }
+    .ul-contact-us {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+  }
+  #sib-container {
+    padding: 10px 0;
+  }
+  .sib-form-block.footer-subscribe,
+  ul li,
+  .form__label-row
+   {
+    padding-left: 25px;
+}
+}
+
+@media (max-width: 440px) {
+  .site-footer {
+    padding: 10px;
+    gap: 15px;
+  }
+ #sib-container {
+    padding: 0;
+  }
+  #sib-form {
+    font-size: 10px;
+    gap: 5px;
+  }
+  .sib-form-block__button-with-loader {
+    line-height: 0;
+  }
+  .sib-form .input:not(textarea), .sib-form .input__button { 
+   height: calc(2rem - 2px);
+  }
+  .sib-form-block__button {
+    padding: 8px 10px;
+  }
+  .footer-info {
+    padding-left: 0;
+    font-size: 10px;
+  }
+  .ul-contact-us {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+ .ul-contact-us {
+  font-size: 9px;
+ }
+}

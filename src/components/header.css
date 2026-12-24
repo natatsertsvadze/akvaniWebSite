@@ -1,0 +1,185 @@
+
+html,
+body {
+  overflow-x: hidden;
+  background-color: #f1f0eb;
+}
+
+body {
+  scrollbar-width: auto;
+}
+
+body:has(.main-nav.nav-open) {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+.site-logo {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.site-header {
+  display: flex;
+  width: 100%;
+  height: 70px;
+  font-size: x-large;
+  box-shadow: 0 2px 18px rgb(129, 129, 129);
+  align-items: center;
+  justify-content: space-between;
+  font-family: "Frijole", system-ui;
+  padding: 0  40px;
+  position: relative;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.main-nav a {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr;
+  font-weight: 200;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.main-nav a::before {
+  content: attr(data-text);
+  font-weight: 700;
+  height: 0;
+  visibility: hidden;
+  grid-area: 1 / 1;
+}
+
+.main-nav a.active {
+  font-weight: 700;
+}
+
+.main-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.main-nav a.active::after {
+  transform: scaleX(1);
+}
+
+/* Burger button hidden on desktop */
+
+.burger-button {
+  display: none;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  transition: opacity 0.1s ease;
+
+}
+
+.burger-button:hover {
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+html[data-darkreader-scheme="dark"] .burger-button img {
+  filter: invert(1);
+}
+
+@media (max-width: 1200px) {
+  .site-header {
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 800px) {
+  .site-header {
+    height: 50px;
+  }
+  .site-logo {
+    font-size: 16px;
+  }
+
+  .main-nav a {
+    font-size: 10px;
+  
+  }
+  .main-nav {
+    gap: 15px;
+  } 
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    position: relative;
+    z-index: 1002;
+    padding: 0 10px;
+    background-color: #f1f0eb;
+  }
+
+  .burger-button {
+    display: flex;
+    position: relative;
+    height: 20px;
+    z-index: 1003;
+  }
+
+  .main-nav {
+    display: none;
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    height: 100dvh;
+
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: 30px;
+
+    padding:  20px 30px;
+
+    background-color: #f1f0eb;
+    z-index: 100;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .main-nav a::after {
+    display: none;
+  }
+
+  .main-nav.nav-open {
+    display: flex;
+  }
+}
+
+@media (max-width: 440px) {
+  .main-nav.nav-open {
+    top: 55px;
+  }
+  .site-header {
+    height: 35px;
+  }
+  .site-logo {
+    font-size: 13px;
+  }
+  .burger-button img {
+    width: 25px;
+  }
+  
+}

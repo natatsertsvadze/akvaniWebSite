@@ -1,0 +1,186 @@
+
+.image-carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.carousel-viewport {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--secondary) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.carousel-slide {
+  flex: 0 0 100% ;
+  width: 100% ;
+  scroll-snap-align: start;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.carousel-slide img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  user-select: none;
+}
+
+/* Scroll hint */
+@keyframes carousel-hint {
+  0%, 100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(-8px);
+  }
+}
+
+.carousel-viewport.show-scroll-hint .carousel-slide:first-child {
+  animation: carousel-hint 1.8s ease-in-out 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-viewport.show-scroll-hint .carousel-slide:first-child {
+    animation: none;
+  }
+}
+
+/* Navigation buttons */
+.prev-btn,
+.next-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: var(--background);
+  color: var(--text);
+  font-size: 24px;
+  cursor: pointer;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.prev-btn {
+  left: 0;
+}
+
+.next-btn {
+  right: 0;
+}
+
+.prev-btn img,
+.next-btn img {
+  width: 25px;
+}
+
+.prev-btn:disabled,
+.next-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.prev-btn:not(:disabled):hover,
+.next-btn:not(:disabled):hover {
+  opacity: 0.75;
+}
+
+/* Image name and counter */
+.carousel-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 8px 0;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.carousel-image-name,
+.carousel-counter {
+  width: 50%;
+}
+
+.carousel-image-name {
+  text-align: left;
+  font-family: 'frijole', 'sans-herif';
+  font-size: 20px;
+  width: max-content;
+}
+
+.carousel-counter {
+  text-align: right;
+  font-size: medium;
+}
+
+.artist-name-link {
+  color: inherit;
+
+
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  cursor: pointer;
+    color: #2685ff;
+}
+
+.artist-name-link:hover {
+  color: #2685ff;
+  text-decoration-color: #2685ff;
+    text-decoration: underline;
+}
+
+@keyframes carousel-hint {
+  0%, 100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(-15px);
+  }
+}
+
+.carousel-viewport.show-scroll-hint .carousel-slide:first-child {
+  animation: carousel-hint 1.5s ease-in-out 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-viewport.show-scroll-hint .carousel-slide:first-child {
+    animation: none;
+  }
+}
+@media (max-width: 900px) {
+
+  .carousel-image-name {
+    font-size: 17px;
+  }
+}
+
+
+@media (max-width: 600px) {
+
+  .carousel-image-name {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 400px) {
+
+  .carousel-image-name {
+    font-size: 12px;
+  }
+}
