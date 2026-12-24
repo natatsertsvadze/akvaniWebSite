@@ -1,6 +1,6 @@
 
 import { useState, useRef } from 'react'
-import './Footer.css'
+import './footer.css'
 
 function Footer() {
   const [subscribeStatus, setSubscribeStatus] = useState('')
