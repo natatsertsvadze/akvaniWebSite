@@ -1057,8 +1057,6 @@ box-shadow: var(--darkreader-background-818181, #63625a) 0px 8px 18px -8px;
   }
 
   .artist-mobile-card {
-    display: flex;
-    flex-direction: row;
     align-items: center;
     gap: 15px;
     padding: 5px 2px;
@@ -1070,6 +1068,8 @@ border: 3px solid var(--text);
     font-size: 12px;
     background: rgba(94, 92, 92, 0.18);
     transition: opacity 0.2s ease;
+       width: 100%;
+    box-sizing: border-box;
   }
 
   .artist-mobile-card:hover {
@@ -1100,6 +1100,15 @@ border: 3px solid var(--text);
     .artist-bio {
     font-size: 13px;
   }
+  .artist-details {
+  display: block;
+}
+.image-scoials-div {
+  float: left;
+  width: 200px;
+  margin-right: 20px;
+  margin-bottom: 10px;
+}
 }
 
 @media (max-width: 700px) {
