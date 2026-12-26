@@ -87,9 +87,9 @@
 .next-btn img {
   width: 25px;
 }
-.prev-btn img {
+/* .prev-btn img {
   transform: scaleX(-1)
-}
+} */
 
 .prev-btn:disabled,
 .next-btn:disabled {
